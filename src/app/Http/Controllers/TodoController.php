@@ -20,6 +20,14 @@ class TodoController extends Controller
         return view('todo.create');
     }
 
+    public function show($id)
+    {
+        $model = new Todo();
+        $todo = $model->find($id);
+
+        return view('todo.show', ['todo' => $todo]);
+    }
+
     public function store(Request $request)
     {
         $inputs = $request->all();
